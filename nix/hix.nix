@@ -1,6 +1,6 @@
 { pkgs, ... }:
 {
-  name = "hello";
+  name = "ocredence";
   compiler-nix-name = "ghc912"; # Version of GHC to use
 
   # Requires building some packages from source
@@ -21,6 +21,7 @@
     buildInputs = with pkgs; [
       just
       haskell-language-server
+      osrm-backend
     ];
 
     tools = {

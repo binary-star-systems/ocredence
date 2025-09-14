@@ -12,4 +12,6 @@ repl *ARGS:
 
 # Run ghcid -- auto-recompile and run `main` function
 run:
+    trap 'kill $(jobs -p) 2>/dev/null' EXIT INT
+    osrm-routed maps/ma/massachusetts-latest.osm.pbf &
     ghcid -T :main

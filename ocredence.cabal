@@ -1,0 +1,59 @@
+cabal-version: 3.14
+-- Instructions on how to write this file are in the Cabal
+-- documentation, which can be found here:
+--   http://haskell.org/cabal/release/cabal-latest/doc/users-guide/
+name: ocredence
+version: 1.0.0.0
+license: GPL-3.0-or-later
+license-file: LICENSE
+copyright: (c) functor.systems collective
+author: functor.systems
+maintainer: Ananth Venkatesh <ananth@functor.systems>
+bug-reports: https://code.functor.systems/functor.systems/ocredence/issues
+stability: stable
+homepage: https://code.functor.systems/functor.systems/ocredence
+synopsis: A time travel map featuring non-Euclidean geometries and map-augmented generation (MAG)
+category: Network
+build-type: Simple
+description:
+  This repository contains the source code for the Ocredence project,
+  developed as part of the functor.systems x HackMIT conference event
+
+source-repository head
+  type: git
+  location: https://code.functor.systems/functor.systems/ocredence
+
+flag threaded
+  default: False
+
+executable ocredence
+  hs-source-dirs: src
+  main-is: Main.hs
+  other-modules:
+    Constants
+    Geometry
+    Grid
+    Requests
+
+  build-depends:
+    aeson,
+    base,
+    bytestring,
+    http-conduit,
+    http-types,
+    relude,
+    scotty,
+    vector
+
+  default-language: GHC2024
+  mixins:
+    base hiding (Prelude),
+    relude (Relude as Prelude),
+    relude
+
+  ghc-options: -XDerivingStrategies
+
+  if flag(threaded)
+    ghc-options:
+      -threaded
+      -XDerivingStrategies

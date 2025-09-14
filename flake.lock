@@ -1027,6 +1027,21 @@
         "type": "github"
       }
     },
+    "newpkgs": {
+      "locked": {
+        "lastModified": 1757791228,
+        "narHash": "sha256-9qadmDGO1K3SW+yGQ+hwx9ZUhmkmYFhnB3jGRsxzBks=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "46d631a6bb4cc70acb4b9ad21c1918314a3ff11c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1754340878,
@@ -1294,6 +1309,7 @@
         "flake-utils": "flake-utils",
         "fourmolu": "fourmolu",
         "haskellNix": "haskellNix_2",
+        "newpkgs": "newpkgs",
         "nixpkgs": [
           "haskellNix",
           "nixpkgs-unstable"

@@ -3,6 +3,7 @@
   inputs = {
     haskellNix.url = "github:input-output-hk/haskell.nix";
     nixpkgs.follows = "haskellNix/nixpkgs-unstable";
+    newpkgs.url = "github:nixos/nixpkgs";
     flake-utils.url = "github:numtide/flake-utils";
     pre-commit.url = "github:cachix/git-hooks.nix";
     fourmolu.url = "git+https://code.functor.systems/functor.systems/fourmolu.git?ref=main";
@@ -12,6 +13,7 @@
     {
       self,
       nixpkgs,
+      newpkgs,
       flake-utils,
       haskellNix,
       pre-commit,
@@ -32,6 +34,7 @@
               src = ./.;
               evalSystem = "x86_64-linux";
             };
+            inherit (newpkgs.legacyPackages.${system}) osrm-backend;
           })
         ];
         pkgs = import nixpkgs {
@@ -63,7 +66,6 @@
               nixfmt-rfc-style.enable = true;
               statix.enable = true;
               ripsecrets.enable = true;
-              typos.enable = true;
               vale.enable = false;
               typstyle.enable = true;
               check-yaml.enable = true;
@@ -95,7 +97,7 @@
 
         legacyPackages = pkgs;
         packages = flake.packages // {
-          default = flake.packages."hello:exe:hello";
+          default = flake.packages."ocredence:exe:ocredence";
         };
       }
     );
